@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maria Kuznetsova</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #e6f2f0;
+  --bg-alt:  #d8ece8;
+  --navy:    #162e46;
+  --sea:     #2e87a0;
+  --foam:    #52b0a0;
+  --coral:   #cc5443;
+  --coral2:  #e07060;
+  --sage:    #5e9070;
+  --mid:     #3d5e6c;
+  --dim:     #7090a0;
+  --border:  rgba(46,135,160,0.15);
+}
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--bg);
+  color: var(--navy);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:1.1rem 4rem;
+  background:rgba(230,242,240,0.93);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.nav-name {
+  font-family:'Cormorant Garamond',serif;
+  font-weight:700; font-size:1.15rem; color:var(--navy);
+}
+.nav-links { display:flex; gap:2rem; list-style:none; }
+.nav-links a {
+  text-decoration:none; color:var(--mid);
+  font-size:0.78rem; font-weight:700;
+  letter-spacing:0.09em; text-transform:uppercase; transition:color 0.2s;
+}
+.nav-links a:hover { color:var(--sea); }
+
+/* HERO */
+#hero {
+  min-height:100vh;
+  display:grid; grid-template-columns:1fr 250px;
+  max-width:1150px; margin:0 auto;
+  padding:130px 4rem 5rem; gap:5rem; align-items:center;
+}
+.hero-eyebrow {
+  font-size:0.72rem; font-weight:700;
+  letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--sea); margin-bottom:1.4rem;
+  display:flex; align-items:center; gap:0.7rem;
+}
+.hero-eyebrow::before { content:''; width:28px; height:1.5px; background:var(--sea); flex-shrink:0; }
+h1 {
+  font-family:'Cormorant Garamond',serif; font-weight:700;
+  font-size:clamp(4rem,6.5vw,7rem);
+  line-height:0.95; color:var(--navy);
+  margin-bottom:0.25em; letter-spacing:-0.01em;
+}
+h1 em { font-style:italic; color:var(--coral); }
+.hero-tagline {
+  font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:600;
+  font-size:clamp(1.15rem,1.9vw,1.55rem);
+  color:var(--foam); margin-bottom:1.8rem; line-height:1.4;
+}
+.hero-desc {
+  font-size:1rem; color:var(--mid); line-height:1.9;
+  max-width:520px; margin-bottom:2.6rem;
+}
+.hero-desc strong { color:var(--navy); font-weight:700; }
+.hero-ctas { display:flex; gap:1rem; flex-wrap:wrap; }
+.btn {
+  display:inline-block; padding:0.85rem 2rem;
+  font-size:0.8rem; font-weight:700;
+  letter-spacing:0.09em; text-transform:uppercase;
+  text-decoration:none; transition:all 0.22s;
+}
+.btn-fill { background:var(--navy); color:var(--bg); }
+.btn-fill:hover { background:var(--sea); }
+.btn-outline { border:2px solid var(--navy); color:var(--navy); }
+.btn-outline:hover { background:var(--navy); color:var(--bg); }
+
+.hero-photo-col { align-self:center; }
+.hero-photo-col img {
+  width:100%; display:block; border-radius:2px;
+  box-shadow:6px 14px 40px rgba(22,46,70,0.14);
+}
+
+/* TICKER */
+.ticker-wrap {
+  border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+  padding:0.85rem 0; overflow:hidden; background:var(--bg-alt);
+}
+.ticker { display:flex; animation:tick 50s linear infinite; white-space:nowrap; }
+.ticker span {
+  font-size:0.7rem; font-weight:700; letter-spacing:0.13em; text-transform:uppercase;
+  padding:0 2.5rem; border-right:1px solid var(--border);
+}
+.tc { color:var(--sea); } .tp { color:var(--coral); } .ts { color:var(--sage); }
+@keyframes tick { 0%{transform:translateX(0);} 100%{transform:translateX(-50%);} }
+
+/* SHARED */
+.section-wrap { max-width:1100px; margin:0 auto; padding:6rem 4rem; }
+.section-sup {
+  font-size:0.7rem; font-weight:700; letter-spacing:0.22em; text-transform:uppercase;
+  color:var(--sea); margin-bottom:0.5rem;
+}
+.section-h {
+  font-family:'Cormorant Garamond',serif; font-weight:700;
+  font-size:clamp(2.2rem,3.5vw,3.4rem);
+  color:var(--navy); line-height:1.1; margin-bottom:3rem;
+}
+.section-h em { font-style:italic; color:var(--coral); }
+hr.divider { border:none; border-top:1px solid var(--border); }
+
+/* BOOK — slightly deeper tint */
+#book { background:var(--bg-alt); }
+.book-grid { display:grid; grid-template-columns:auto 1fr; gap:5rem; align-items:center; }
+.book-cover {
+  width:185px; flex-shrink:0;
+  background:linear-gradient(160deg,#162e46,#0d1e30);
+  border:1px solid rgba(82,176,160,0.3);
+  padding:2.5rem 1.5rem 2rem; text-align:center;
+  box-shadow:0 20px 50px rgba(14,31,56,0.22); position:relative;
+}
+.book-cover::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2.5px;
+  background:linear-gradient(90deg,var(--foam),var(--coral));
+}
+.book-cover-title {
+  font-family:'Cormorant Garamond',serif; font-weight:700; font-size:0.92rem;
+  color:#dff0ee; line-height:1.4; margin-bottom:0.9rem;
+}
+.book-cover-by { font-size:0.65rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--foam); }
+.book-badge {
+  position:absolute; top:12px; right:-6px;
+  background:var(--coral); color:#fff;
+  font-size:0.58rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase;
+  padding:0.35rem 0.9rem;
+}
+.book-h {
+  font-family:'Cormorant Garamond',serif; font-weight:700;
+  font-size:clamp(1.8rem,2.8vw,3rem);
+  color:var(--navy); line-height:1.15; margin-bottom:1.2rem;
+}
+.book-h em { font-style:italic; color:var(--sea); }
+.book-p { font-size:1rem; color:var(--mid); line-height:1.85; max-width:500px; margin-bottom:2rem; }
+.book-links { display:flex; gap:0.7rem; flex-wrap:wrap; }
+.book-link {
+  display:inline-flex; align-items:center; padding:0.65rem 1.3rem;
+  font-size:0.77rem; font-weight:700; letter-spacing:0.07em; text-transform:uppercase;
+  text-decoration:none; color:var(--navy); border:1.5px solid var(--navy); transition:all 0.22s;
+}
+.book-link:hover { background:var(--navy); color:var(--bg); }
+
+/* FOCUS — navy */
+#focus { background:var(--navy); }
+#focus .section-sup { color:var(--foam); }
+#focus .section-h { color:#dff0ee; }
+#focus .section-h em { color:var(--coral2); }
+.focus-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(255,255,255,0.07); }
+.focus-card {
+  padding:2.5rem 2rem; background:var(--navy);
+  border-bottom:2px solid transparent; transition:border-color 0.3s,background 0.3s;
+}
+.focus-card:hover { background:rgba(255,255,255,0.05); }
+.focus-card:nth-child(1):hover { border-color:var(--foam); }
+.focus-card:nth-child(2):hover { border-color:var(--coral2); }
+.focus-card:nth-child(3):hover { border-color:var(--foam); }
+.focus-num {
+  font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:700;
+  font-size:2.2rem; opacity:0.18; color:#dff0ee; line-height:1; margin-bottom:1rem;
+}
+.focus-title {
+  font-family:'Cormorant Garamond',serif; font-weight:700; font-size:1.35rem;
+  color:#dff0ee; margin-bottom:0.7rem; line-height:1.2;
+}
+.focus-p { font-size:0.92rem; color:rgba(210,235,230,0.5); line-height:1.8; }
+
+/* PRESS */
+#press { background:var(--bg); }
+.nyt-highlight {
+  display:flex; align-items:center; gap:2rem; padding:1.8rem 2.2rem;
+  background:var(--bg-alt); border-left:4px solid var(--coral);
+  text-decoration:none; color:inherit; margin-bottom:1.5rem; transition:background 0.2s;
+}
+.nyt-highlight:hover { background:rgba(82,176,160,0.15); }
+.nyt-outlet {
+  font-size:0.65rem; font-weight:700; letter-spacing:0.14em;
+  text-transform:uppercase; color:var(--coral); margin-bottom:0.3rem;
+}
+.nyt-title {
+  font-family:'Cormorant Garamond',serif; font-weight:700;
+  font-size:1.25rem; color:var(--navy); line-height:1.3;
+}
+.press-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); }
+.press-item {
+  display:flex; flex-direction:column; gap:0.25rem;
+  padding:1.3rem 1.6rem; background:var(--bg);
+  text-decoration:none; color:inherit; transition:background 0.2s; position:relative;
+}
+.press-item:hover { background:var(--bg-alt); }
+.press-outlet-sm {
+  font-size:0.63rem; font-weight:700; letter-spacing:0.13em;
+  text-transform:uppercase; color:var(--sea);
+}
+.press-title-sm {
+  font-family:'Cormorant Garamond',serif; font-weight:600;
+  font-size:1rem; color:var(--navy); line-height:1.3;
+}
+.press-type-sm { font-size:0.67rem; color:var(--dim); font-weight:500; }
+.press-arrow {
+  position:absolute; top:1.2rem; right:1.3rem;
+  color:var(--border); font-size:0.85rem; transition:color 0.2s;
+}
+.press-item:hover .press-arrow { color:var(--sea); }
+
+/* SOCIAL */
+#social { background:var(--bg-alt); border-top:1px solid var(--border); }
+.social-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; }
+.social-card {
+  display:block; text-decoration:none; color:inherit;
+  padding:2rem 1.8rem; background:var(--bg);
+  border:1px solid var(--border); transition:all 0.22s;
+}
+.social-card:hover { border-color:var(--sea); transform:translateY(-3px); box-shadow:0 8px 24px rgba(46,135,160,0.12); }
+.s-platform {
+  font-size:0.65rem; font-weight:700; letter-spacing:0.15em;
+  text-transform:uppercase; color:var(--sea); margin-bottom:0.3rem;
+}
+.s-handle {
+  font-family:'Cormorant Garamond',serif; font-weight:700;
+  font-size:1.15rem; color:var(--navy); margin-bottom:0.4rem;
+}
+.s-desc { font-size:0.88rem; color:var(--mid); line-height:1.65; }
+
+/* CONTACT */
+#contact { background:var(--bg); border-top:1px solid var(--border); }
+.contact-inner { display:flex; justify-content:space-between; align-items:flex-start; gap:4rem; flex-wrap:wrap; }
+.contact-h {
+  font-family:'Cormorant Garamond',serif; font-weight:700;
+  font-size:clamp(2.2rem,3.5vw,3.4rem);
+  color:var(--navy); line-height:1.1; margin-bottom:0.5rem;
+}
+.contact-h em { font-style:italic; color:var(--sea); }
+.contact-sub { font-size:0.95rem; color:var(--mid); margin-top:0.8rem; max-width:440px; line-height:1.8; }
+.contact-sub a { color:var(--coral); text-decoration:none; font-weight:700; }
+.contact-sub a:hover { text-decoration:underline; }
+.contact-links { display:flex; flex-direction:column; gap:0.7rem; flex-shrink:0; padding-top:0.5rem; }
+.clink {
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:0.8rem 1.8rem; min-width:160px;
+  font-size:0.78rem; font-weight:700; letter-spacing:0.09em; text-transform:uppercase;
+  text-decoration:none; border:1.5px solid var(--navy); color:var(--navy); transition:all 0.22s;
+}
+.clink:hover { background:var(--navy); color:var(--bg); }
+.clink.primary { background:var(--navy); color:var(--bg); }
+.clink.primary:hover { background:var(--sea); border-color:var(--sea); }
+
+/* FOOTER */
+footer {
+  background:var(--navy); padding:1.8rem 4rem;
+  display:flex; justify-content:space-between; align-items:center;
+}
+footer p { font-size:0.75rem; color:rgba(210,235,230,0.3); }
+.footer-accent { font-size:0.7rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--foam); }
+
+.fi { opacity:0; transform:translateY(18px); transition:opacity 0.6s,transform 0.6s; }
+.fi.vis { opacity:1; transform:translateY(0); }
+
+@media (max-width:900px) {
+  nav { padding:1rem 1.5rem; } .nav-links { display:none; }
+  #hero { grid-template-columns:1fr; padding:100px 1.5rem 3rem; gap:2rem; }
+  .hero-photo-col { order:-1; max-width:180px; }
+  .section-wrap { padding:4rem 1.5rem; }
+  .book-grid { grid-template-columns:1fr; gap:2.5rem; }
+  .focus-grid,.social-grid { grid-template-columns:1fr; }
+  .press-grid { grid-template-columns:1fr; }
+  .contact-inner { flex-direction:column; }
+  .contact-links { flex-direction:row; flex-wrap:wrap; }
+  footer { padding:1.5rem; flex-direction:column; gap:0.5rem; text-align:center; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-name">Maria Kuznetsova</div>
+  <ul class="nav-links">
+    <li><a href="#book">Book</a></li>
+    <li><a href="#focus">Work</a></li>
+    <li><a href="#press">Press</a></li>
+    <li><a href="#social">Writing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-text fi">
+    <div class="hero-eyebrow">Writer · AI Researcher · Open to collaborate</div>
+    <h1>Maria<br><em>Kuznetsova</em></h1>
+    <p class="hero-tagline">On authoritarianism, democracy,<br>AI — and what connects them.</p>
+    <p class="hero-desc">
+      I know what authoritarianism looks like from the inside — and I'm watching it show up somewhere new. I write and research at the intersection of <strong>AI governance, democratic resilience, and media</strong>, drawing on years inside Russia's human rights movement and a Master in Public Policy from <strong>Harvard Kennedy School</strong>. Based in San Francisco 🌲
+    </p>
+    <div class="hero-ctas">
+      <a href="#book" class="btn btn-fill">My Book →</a>
+      <a href="#contact" class="btn btn-outline">Work Together</a>
+    </div>
+  </div>
+  <div class="hero-photo-col fi">
+    <img src="data:image/jpeg;base64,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" alt="Maria Kuznetsova" />
+  </div>
+</section>
+
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="tc">Harvard Kennedy School · Master in Public Policy</span>
+    <span class="tp">Human Rights Defender in Residence · Carr-Ryan Center</span>
+    <span class="ts">Belfer Young Leader · Belfer Center for Science &amp; Int'l Affairs</span>
+    <span class="tc">OVD-Info Spokesperson</span>
+    <span class="tp">New York Times Op-Ed</span>
+    <span class="ts">AI &amp; Tech Governance Researcher</span>
+    <span class="tc">How to Survive Authoritarianism · W.W. Norton · Sept 2026</span>
+    <span class="tp">San Francisco, CA 🌲</span>
+    <span class="tc">Harvard Kennedy School · Master in Public Policy</span>
+    <span class="tp">Human Rights Defender in Residence · Carr-Ryan Center</span>
+    <span class="ts">Belfer Young Leader · Belfer Center for Science &amp; Int'l Affairs</span>
+    <span class="tc">OVD-Info Spokesperson</span>
+    <span class="tp">New York Times Op-Ed</span>
+    <span class="ts">AI &amp; Tech Governance Researcher</span>
+    <span class="tc">How to Survive Authoritarianism · W.W. Norton · Sept 2026</span>
+    <span class="tp">San Francisco, CA 🌲</span>
+  </div>
+</div>
+
+<section id="book">
+<div class="section-wrap">
+  <div class="book-grid">
+    <div class="book-cover fi">
+      <div class="book-badge">Sept 2026</div>
+      <div style="font-size:2rem;margin-bottom:1.2rem;">🌊</div>
+      <div class="book-cover-title">How to Survive Authoritarianism: A Russian's Phrasebook for Americans</div>
+      <div class="book-cover-by">Maria Kuznetsova</div>
+    </div>
+    <div class="fi">
+      <div class="section-sup">New Book — Out September 2026</div>
+      <h2 class="book-h">How to Survive Authoritarianism:<br><em>A Russian's Phrasebook for Americans</em></h2>
+      <p class="book-p">Drawing on years inside Russia's human rights movement, this book decodes how modern authoritarianism works — its logic, its tools, its psychology. Written for people in countries experiencing democratic backsliding for the first time. A guide to recognition, resistance, and survival.</p>
+      <div class="book-links">
+        <a href="https://www.amazon.com/How-Survive-Authoritarianism-Russians-Phrasebook/dp/1324098791/" target="_blank" class="book-link">Amazon</a>
+        <a href="https://www.barnesandnoble.com/w/how-to-survive-authoritarianism-maria-kuznetsova/1149229724" target="_blank" class="book-link">Barnes &amp; Noble</a>
+        <a href="https://www.waterstones.com/book/how-to-survive-authoritarianism/maria-kuznetsova/dan-storyev/9781324098799" target="_blank" class="book-link">Waterstones 🇬🇧</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="focus">
+<div class="section-wrap">
+  <div class="fi">
+    <div class="section-sup">What I do</div>
+    <h2 class="section-h">Research &amp; <em>Writing</em></h2>
+  </div>
+  <div class="focus-grid">
+    <div class="focus-card fi">
+      <div class="focus-num">01</div>
+      <div class="focus-title">Democracy &amp; Authoritarianism</div>
+      <p class="focus-p">Years inside Russia's human rights ecosystem as spokesperson for OVD-Info — giving extensive interviews to international media, building coalitions, documenting repression. I study how authoritarian systems survive, and what democracies can learn before it's too late.</p>
+    </div>
+    <div class="focus-card fi">
+      <div class="focus-num">02</div>
+      <div class="focus-title">Media, Pop Culture &amp; Information</div>
+      <p class="focus-p">From the New York Times to TikTok. I think about how information environments are shaped, weaponized, and manipulated — and how storytelling and media literacy become tools of both repression and resistance.</p>
+    </div>
+    <div class="focus-card fi">
+      <div class="focus-num">03</div>
+      <div class="focus-title">Technology &amp; AI Governance</div>
+      <p class="focus-p">From facial recognition weaponized by autocrats to disinformation at scale — I bring a practitioner's lens to technology governance. My HKS capstone proposed public-interest AI alignment frameworks, thinking through how AI can threaten — or protect — democratic institutions.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="press">
+<div class="section-wrap">
+  <div class="fi">
+    <div class="section-sup">Press &amp; Interviews</div>
+    <h2 class="section-h">In the <em>media</em></h2>
+  </div>
+  <a href="https://www.nytimes.com/2025/06/09/opinion/america-russia-authoritarian-language.html" target="_blank" class="nyt-highlight fi">
+    <div style="flex:1;">
+      <div class="nyt-outlet">New York Times · Op-Ed</div>
+      <div class="nyt-title">The Language of Authoritarianism in America</div>
+    </div>
+    <span style="color:var(--sea);font-size:1.1rem;">→</span>
+  </a>
+  <div class="press-grid fi">
+    <a href="https://www.economist.com/podcasts/2023/04/22/8-arrivals" target="_blank" class="press-item">
+      <div class="press-outlet-sm">The Economist</div>
+      <div class="press-title-sm">Next Year in Moscow — Episode 8: Arrivals</div>
+      <div class="press-type-sm">Podcast</div><span class="press-arrow">→</span>
+    </a>
+    <a href="https://elpais.com/internacional/2022-03-30/la-activista-que-da-voz-a-los-represaliados-en-rusiaen-el-pais-hay-una-dictadura-en-la-que-todo-esta-prohibido.html" target="_blank" class="press-item">
+      <div class="press-outlet-sm">El País</div>
+      <div class="press-title-sm">La activista que da voz a los represaliados en Rusia</div>
+      <div class="press-type-sm">Interview</div><span class="press-arrow">→</span>
+    </a>
+    <a href="https://www.wsj.com/world/russia/we-will-kill-you-how-russia-silenced-its-antiwar-movement" target="_blank" class="press-item">
+      <div class="press-outlet-sm">Wall Street Journal</div>
+      <div class="press-title-sm">'We Will Kill You': How Russia Silenced Its Antiwar Movement</div>
+      <div class="press-type-sm">Feature</div><span class="press-arrow">→</span>
+    </a>
+    <a href="https://www.theguardian.com/world/2023/mar/01/russian-detained-over-anti-war-statements-and-daughter-taken-into-care" target="_blank" class="press-item">
+      <div class="press-outlet-sm">The Guardian</div>
+      <div class="press-title-sm">Russian Man Detained Over Daughter's Pro-Ukraine Drawings</div>
+      <div class="press-type-sm">Feature</div><span class="press-arrow">→</span>
+    </a>
+    <a href="https://www.abc.net.au/listen/programs/abc-news-daily/arrested-for-nail-polish-in-putins-russia/13853820" target="_blank" class="press-item">
+      <div class="press-outlet-sm">ABC News</div>
+      <div class="press-title-sm">Arrested for Nail Polish in Putin's Russia</div>
+      <div class="press-type-sm">Podcast</div><span class="press-arrow">→</span>
+    </a>
+    <a href="https://www.abc.net.au/listen/programs/radionational-breakfast/the-kremlin-is-weaponising-pop-culture-in-putin-s-russia/102128278" target="_blank" class="press-item">
+      <div class="press-outlet-sm">ABC News</div>
+      <div class="press-title-sm">The Kremlin is Weaponising Pop Culture in Putin's Russia</div>
+      <div class="press-type-sm">Podcast</div><span class="press-arrow">→</span>
+    </a>
+    <a href="https://www.aljazeera.com/podcasts/2023/5/1/does-russia-have-enough-soldiers-for-war" target="_blank" class="press-item">
+      <div class="press-outlet-sm">Al Jazeera</div>
+      <div class="press-title-sm">Does Russia Have Enough Soldiers for War?</div>
+      <div class="press-type-sm">Podcast</div><span class="press-arrow">→</span>
+    </a>
+    <a href="https://www.reuters.com/world/europe/more-than-64-people-detained-anti-war-protests-russia-protest-monitor-2022-03-06/" target="_blank" class="press-item">
+      <div class="press-outlet-sm">Reuters</div>
+      <div class="press-title-sm">More than 4,300 Detained at Anti-War Protests in Russia</div>
+      <div class="press-type-sm">News</div><span class="press-arrow">→</span>
+    </a>
+    <a href="https://www.motherjones.com/politics/2022/03/ukraine-russia-war-anti-putin-protest-movement/" target="_blank" class="press-item">
+      <div class="press-outlet-sm">Mother Jones</div>
+      <div class="press-title-sm">"They Never Had So Many People to Arrest": Inside Russia's Anti-Putin Protests</div>
+      <div class="press-type-sm">Feature</div><span class="press-arrow">→</span>
+    </a>
+    <a href="https://www.abc.net.au/listen/programs/radionational-breakfast/how-russia-is-reshaping-its-schools-to-propagandise-war/102089022" target="_blank" class="press-item">
+      <div class="press-outlet-sm">ABC News</div>
+      <div class="press-title-sm">How Russia is Reshaping its Schools to Propagandise War</div>
+      <div class="press-type-sm">Podcast</div><span class="press-arrow">→</span>
+    </a>
+    <a href="https://www.t-online.de/nachrichten/ukraine/id_91856812/putins-propaganda-verstehen-jetzt-wie-deutsche-zu-nazis-wurden-.html" target="_blank" class="press-item">
+      <div class="press-outlet-sm">t-online.de</div>
+      <div class="press-title-sm">Putins Propaganda verstehen — Interview (Deutsch)</div>
+      <div class="press-type-sm">Interview</div><span class="press-arrow">→</span>
+    </a>
+    <a href="https://inews.co.uk/news/protesters-against-russias-invasion-of-ukraine-face-fines-forced-labour-and-harsh-treatment-if-arrested-1496386" target="_blank" class="press-item">
+      <div class="press-outlet-sm">i-Paper</div>
+      <div class="press-title-sm">Protesters Against Russia's Invasion Face Fines, Labour and Harsh Treatment</div>
+      <div class="press-type-sm">Feature</div><span class="press-arrow">→</span>
+    </a>
+    <a href="https://www.civicus.org/index.php/media-resources/news/interviews/5687-russia-these-protests-are-key-to-the-preservation-and-future-development-of-russian-civil-society" target="_blank" class="press-item">
+      <div class="press-outlet-sm">CIVICUS</div>
+      <div class="press-title-sm">These Protests Are Key to the Preservation of Russian Civil Society</div>
+      <div class="press-type-sm">Interview</div><span class="press-arrow">→</span>
+    </a>
+  </div>
+</div>
+</section>
+
+<section id="social">
+<div class="section-wrap">
+  <div class="fi">
+    <div class="section-sup">Find Me Online</div>
+    <h2 class="section-h">Writing &amp; <em>social</em></h2>
+  </div>
+  <div class="social-grid">
+    <a href="https://insideauthoritarianism.substack.com/" target="_blank" class="social-card fi">
+      <div class="s-platform">Substack</div>
+      <div class="s-handle">Inside Authoritarianism</div>
+      <div class="s-desc">Essays on how authoritarian systems work — and what's happening right now.</div>
+    </a>
+    <a href="https://www.tiktok.com/@rio_everdeen" target="_blank" class="social-card fi">
+      <div class="s-platform">TikTok</div>
+      <div class="s-handle">@rio_everdeen</div>
+      <div class="s-desc">Russia, authoritarianism, and democratic backsliding — in real time.</div>
+    </a>
+    <a href="https://www.linkedin.com/in/maria-kuznetsova-795159166/" target="_blank" class="social-card fi">
+      <div class="s-platform">LinkedIn</div>
+      <div class="s-handle">Maria Kuznetsova</div>
+      <div class="s-desc">Research, writing, and analysis on AI governance, human rights, and media.</div>
+    </a>
+  </div>
+</div>
+</section>
+
+<section id="contact">
+<div class="section-wrap">
+  <div class="contact-inner">
+    <div class="fi">
+      <div class="section-sup">Let's Connect</div>
+      <h2 class="contact-h">Let's work<br><em>together.</em></h2>
+      <p class="contact-sub">
+        Writer, researcher, strategist — based in San Francisco 🌲<br><br>
+        Open to <strong>collaborations, commissions, speaking, and consulting</strong> in AI policy, communications, human rights, and research.<br><br>
+        Reach me at <a href="mailto:Maria.kuznetsova.media@gmail.com">Maria.kuznetsova.media@gmail.com</a>
+      </p>
+    </div>
+    <div class="contact-links fi">
+      <a href="mailto:Maria.kuznetsova.media@gmail.com" class="clink primary">✉ Email Me</a>
+      <a href="https://www.linkedin.com/in/maria-kuznetsova-795159166/" target="_blank" class="clink">LinkedIn</a>
+      <a href="https://insideauthoritarianism.substack.com/" target="_blank" class="clink">Substack</a>
+      <a href="https://www.tiktok.com/@rio_everdeen" target="_blank" class="clink">TikTok</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer>
+  <p>© 2026 Maria Kuznetsova · San Francisco, CA</p>
+  <span class="footer-accent">Harvard Kennedy School · Master in Public Policy</span>
+</footer>
+
+<script>
+  const all = document.querySelectorAll('.fi');
+  const io = new IntersectionObserver((e) => {
+    e.forEach(x => { if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target);} });
+  }, {threshold:0.06});
+  all.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
